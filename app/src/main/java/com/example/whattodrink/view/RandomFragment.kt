@@ -3,14 +3,30 @@ package com.example.whattodrink.view
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
+import android.view.Menu
+import android.view.MenuInflater
+import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.MenuHost
+import androidx.core.view.MenuProvider
+import androidx.lifecycle.Lifecycle
+import androidx.navigation.fragment.findNavController
 import com.example.whattodrink.R
+import com.example.whattodrink.databinding.FragmentRandomBinding
+import dagger.hilt.android.AndroidEntryPoint
 
+
+@AndroidEntryPoint
 class RandomFragment : Fragment() {
+
+    //ViewBinding
+    private var _binding : FragmentRandomBinding? = null
+    private val binding  get() = _binding!!
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        setHasOptionsMenu(true)
 
     }
 
@@ -18,13 +34,44 @@ class RandomFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_random, container, false)
+
+        //ViewBinding
+        _binding = FragmentRandomBinding.inflate(inflater, container, false)
+        return  binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val menuHost : MenuHost = requireActivity()
+        menuHost.addMenuProvider(object : MenuProvider {
+
+            //Inflate toolbar to the menu
+            override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
+                menuInflater.inflate(R.menu.tool_up_bar,menu)
+            }
+
+            //Manage toolbar clicks
+            override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
+                return when(menuItem.itemId) {
+
+                    R.id.addBeverage -> {
+                        //Go Add Fragment
+                        findNavController().navigate(R.id.action_randomFragment_to_addFragment)
+                        true
+                    }
+                    R.id.about -> {
+                        //Go About Fragment
+                        findNavController().navigate(R.id.action_randomFragment_to_aboutFragment)
+                        true
+                    }
+                    else -> false
+                }
+            }
+        },viewLifecycleOwner, Lifecycle.State.RESUMED)
     }
 
-
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }
