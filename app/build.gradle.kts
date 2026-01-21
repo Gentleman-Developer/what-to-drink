@@ -44,6 +44,7 @@ android {
 
 dependencies {
     implementation(libs.androidx.fragment)
+    implementation(libs.androidx.recyclerview)
     val nav_version = "2.8.3"
     val room_version = "2.6.1"
 
