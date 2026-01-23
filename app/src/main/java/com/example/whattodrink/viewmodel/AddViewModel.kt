@@ -18,6 +18,8 @@ class AddViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<String?>(null)
     val uiState : StateFlow<String?> = _uiState
 
+
+    //Adding drink to the database
     fun addDrink(drink: DrinkModel) {
         viewModelScope.launch {
             try {
@@ -29,6 +31,7 @@ class AddViewModel @Inject constructor(
         }
     }
 
+    //Deleting drink to the database
     fun deleteDrink(drink: DrinkModel) {
         viewModelScope.launch {
             try {
