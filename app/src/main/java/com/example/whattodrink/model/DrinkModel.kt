@@ -7,13 +7,12 @@ import androidx.room.PrimaryKey
 
 @Entity(tableName = "drinks")
 class DrinkModel(
-
-    //id will be autoGenerate
-    @PrimaryKey(autoGenerate = true)
-    var id: Int = 0,
-
     //Column name
     @ColumnInfo("drinkName")
     var drinkName: String
 
-)
+) {
+    //id will be autoGenerate
+    @PrimaryKey(autoGenerate = true)
+    var id: Int? = null
+}

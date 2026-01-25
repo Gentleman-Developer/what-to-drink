@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.Flow
 interface Drinkdao {
 
         //Get drink from database
-        @Query("SELECT * FROM drinks ORDER BY RANDOM() LIMIT 1")
-        fun getOneDrink() : Flow<DrinkModel>
+        @Query("SELECT * FROM drinks")
+        fun getOneDrink() : Flow<List<DrinkModel>>
 
         //Insert drink
         @Insert(onConflict = OnConflictStrategy.REPLACE)

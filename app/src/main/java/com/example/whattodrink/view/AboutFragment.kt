@@ -6,11 +6,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.example.whattodrink.R
+import com.example.whattodrink.adapter.DrinkAdapter
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 
 @AndroidEntryPoint
-class AboutFragment : Fragment() {
+class AboutFragment @Inject constructor(
+    private val drinkAdapter: DrinkAdapter
+) : Fragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

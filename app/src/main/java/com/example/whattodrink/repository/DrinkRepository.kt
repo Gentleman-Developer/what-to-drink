@@ -16,7 +16,7 @@ class DrinkRepository @Inject constructor(
         drinkdao.deleteDrink(drink)
     }
 
-    override fun getDrink(): Flow<DrinkModel> {
+    override fun getDrink(): Flow<List<DrinkModel>> {
         return drinkdao.getOneDrink()
     }
 

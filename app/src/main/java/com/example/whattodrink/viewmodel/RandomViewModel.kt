@@ -16,10 +16,10 @@ class RandomViewModel @Inject constructor(
 ) : ViewModel() {
 
     //Changeable value
-    private val _drinkState = MutableStateFlow<DrinkModel?>(null)
+    private val _drinkState = MutableStateFlow<List<DrinkModel?>>(listOf())
 
     //Only readable value
-    val drinkState: StateFlow<DrinkModel?> = _drinkState
+    val drinkState: StateFlow<List<DrinkModel?>> = _drinkState
 
     //Getting one drink from database
     fun loadDrink() {

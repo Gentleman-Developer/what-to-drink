@@ -9,5 +9,5 @@ interface DrinkRepoInterface {
 
     suspend fun delete(drink: DrinkModel)
 
-    fun getDrink() : Flow<DrinkModel>
+    fun getDrink() : Flow<List<DrinkModel>>
 }

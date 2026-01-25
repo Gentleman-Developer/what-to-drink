@@ -8,13 +8,19 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.core.view.MenuHost
 import androidx.core.view.MenuProvider
+import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.whattodrink.R
 import com.example.whattodrink.databinding.FragmentRandomBinding
+import com.example.whattodrink.viewmodel.RandomViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.launch
 
 
 @AndroidEntryPoint
@@ -23,6 +29,8 @@ class RandomFragment : Fragment() {
     //ViewBinding
     private var _binding : FragmentRandomBinding? = null
     private val binding  get() = _binding!!
+
+    private val viewModel: RandomViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,6 +76,10 @@ class RandomFragment : Fragment() {
                 }
             }
         },viewLifecycleOwner, Lifecycle.State.RESUMED)
+
+        binding.randomButton.setOnClickListener {
+             viewModel.loadDrink()
+        }
     }
 
     override fun onDestroyView() {
