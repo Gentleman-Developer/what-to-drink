@@ -18,6 +18,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.whattodrink.R
 import com.example.whattodrink.databinding.FragmentRandomBinding
+import com.example.whattodrink.model.DrinkModel
 import com.example.whattodrink.viewmodel.RandomViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -31,6 +32,8 @@ class RandomFragment : Fragment() {
     private val binding  get() = _binding!!
 
     private val viewModel: RandomViewModel by viewModels()
+    private var currentList: List<DrinkModel> = emptyList()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,9 +80,23 @@ class RandomFragment : Fragment() {
             }
         },viewLifecycleOwner, Lifecycle.State.RESUMED)
 
-        binding.randomButton.setOnClickListener {
-             viewModel.loadDrink()
+                binding.randomButton.setOnClickListener {
+                    viewModel.loadDrink()
+                val  randomDrink = currentList.randomOrNull()
+                    binding.randomText.text = randomDrink?.drinkName ?: "What to Drink"
+
+                }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.drinkState.collect { drink ->
+                    currentList = drink as List<DrinkModel>
+                }
+
+
+            }
         }
+
     }
 
     override fun onDestroyView() {

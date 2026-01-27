@@ -89,6 +89,7 @@ class AddFragment  : Fragment() {
         binding.addRecyclerView.adapter = drinkAdapter
         binding.addRecyclerView.layoutManager = LinearLayoutManager(requireContext())
 
+        // Collects drink updates safely within the lifecycle to update the UI.
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.drink.collect { add ->

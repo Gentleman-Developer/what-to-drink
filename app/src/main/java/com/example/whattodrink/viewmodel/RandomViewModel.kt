@@ -21,11 +21,11 @@ class RandomViewModel @Inject constructor(
     //Only readable value
     val drinkState: StateFlow<List<DrinkModel?>> = _drinkState
 
-    //Getting one drink from database
+    //Getting drinks from database
     fun loadDrink() {
         viewModelScope.launch {
             repository.getDrink().collect { drinkModel ->
-                _drinkState.value = drinkModel
+               _drinkState.value = drinkModel
             }
         }
     }
