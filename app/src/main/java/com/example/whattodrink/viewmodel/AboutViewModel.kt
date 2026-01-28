@@ -7,7 +7,6 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AboutViewModel @Inject constructor(
-    private val repository: DrinkRepository
 ): ViewModel() {
 
 

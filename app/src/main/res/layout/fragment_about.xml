@@ -13,6 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="236dp"
         android:text="Follow Instagram"
+        android:textColor="@color/black"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -23,6 +24,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="39dp"
         android:text="Look In Github"
+        android:textColor="@color/black"
         app:layout_constraintEnd_toEndOf="@+id/ig_button"
         app:layout_constraintStart_toStartOf="@+id/ig_button"
         app:layout_constraintTop_toBottomOf="@+id/ig_button" />
@@ -32,8 +34,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="25dp"
-        android:text="Made With Love\n in NYC"
+        android:text="Made With Love"
         android:textAlignment="center"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
