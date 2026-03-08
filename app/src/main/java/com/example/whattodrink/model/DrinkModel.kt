@@ -6,13 +6,10 @@ import androidx.room.PrimaryKey
 
 
 @Entity(tableName = "drinks")
-class DrinkModel(
-    //Column name
-    @ColumnInfo("drinkName")
+data class DrinkModel(
+    @ColumnInfo(name = "drinkName") // name parametresini eklemek daha güvenlidir
     var drinkName: String
-
 ) {
-    //id will be autoGenerate
     @PrimaryKey(autoGenerate = true)
-    var id: Int? = null
+    var id: Int = 0 // 0 verince Room otomatik artırır
 }
