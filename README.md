@@ -8,7 +8,6 @@
 
 - **📋 Drink Listing:** View all your saved drinks in a clean, organized list.
 - **💾 Local Database:** Powered by **Room Database**, ensuring your data is safely stored on your device.
-- **⚡ Quick Start:** Comes pre-loaded with defaults like "Coffee", "Latte", and "Hot Chocolate" on the first run!
 - **🏗️ Modern Architecture:** Built using **MVVM** and **Coroutines** for a fast and lag-free UI.
 - **🎨 Material Design:** A beautiful and intuitive interface following modern design principles.
 
