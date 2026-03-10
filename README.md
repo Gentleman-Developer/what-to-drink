@@ -1,4 +1,4 @@
-# 🍹 WhatToDrink? - Your Smart Beverage Companion 🚀
+# 🍹 WhatToDrink? 🚀
 
 **WhatToDrink** is a stylish and user-friendly Android application designed to help users manage their beverage preferences. Built with modern Android technologies, it offers a seamless experience for drink enthusiasts! ☕✨
 
@@ -16,7 +16,7 @@
 - **Language:** Kotlin ⚡
 - **Local DB:** Room Database 📦
 - **Threading:** Kotlin Coroutines🧵
-- **UI Components:** (ViewModel, LiveData, ViewBinding) 🧩
+- **UI Components:** ViewModel, LiveData, ViewBinding 🧩
 - **Architecture:** MVVM (Model-View-ViewModel) 🏛️
 
 <img width="1920" height="1080" alt="What To Drink SS" src="https://github.com/user-attachments/assets/646454af-f601-4238-abb3-f23afed37e55" />
